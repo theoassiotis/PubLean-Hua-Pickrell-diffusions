@@ -6,7 +6,7 @@
       "declaration": "HuaPickrellComparator.Appendix.lemma81",
       "signature": "theorem lemma81 (s : ℂ) (k : ℕ) (t : Time) (ht : 0 < t) (x y : ℝ) :\n    -deriv (fun a => ∫ z in Iic y, primalDensity s (k + 1) t a z) x =\n      dualDensity s (k + 1) t y x",
       "signature_token_sha256": "4b2f2b7f9bb91091c05d185d5adc9ecffd9bd8ff9fd8112f96700188bb9c5b86",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Appendix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -15,7 +15,7 @@
       "declaration": "HuaPickrellComparator.Appendix.equation13_strict",
       "signature": "theorem equation13_strict (s : ℂ) (k : ℕ) :\n    ∃ (Q : MarkovSemigroup ℝ) (q : TransitionDensity),\n      IsScalarDiffusion.{0} (dualDrift s (k + 2)) Q q ∧\n      ∀ (t : Time), 0 < t → ∀ (x : Chamber (k + 2)), Strict x →\n        ∀ (z : Chamber (k + 1)), Strict z →\n          (∫⁻ y, ENNReal.ofReal\n            (karlinMcGregor (primalDensity s (k + 2)) t x y * weightedLinkDensity s y z)\n            ∂chamberVolume (k + 2)) =\n          (∫⁻ y, ENNReal.ofReal (weightedLinkDensity s x y * karlinMcGregor q t y z)\n            ∂chamberVolume (k + 1))",
       "signature_token_sha256": "7f9703c36dd4e0e218e126bd8696e2167606e289736f748840cce0cc96d3ff06",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Appendix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -24,7 +24,7 @@
       "declaration": "HuaPickrellComparator.Boundary.corollary52",
       "signature": "theorem corollary52 (s : ℂ) (hs : -(1 / 2 : ℝ) < s.re) :\n    Coherent orbitalAdjacent (fun k => finiteHPLaw s (k + 1) (Nat.succ_pos k) hs)",
       "signature_token_sha256": "c1ebc2e68c5a4fdf674a249bf88344fdf02d6c06f7f49347710295dfa19d6f7b",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -33,7 +33,7 @@
       "declaration": "HuaPickrellComparator.Boundary.canonical_corollary53",
       "signature": "theorem canonical_corollary53 (s : ℂ) :\n    ∃ Q : MarkovSemigroup Boundary,\n      IsFeller Q ∧ BoundaryCompatible OrbitalBoundary.orbitalLink (fun k => hpMarkovSemigroup s (k+1) (Nat.succ_pos k)) Q ∧\n      (∀ Q' : MarkovSemigroup Boundary,\n        IsFeller Q' → BoundaryCompatible OrbitalBoundary.orbitalLink (fun k => hpMarkovSemigroup s (k+1) (Nat.succ_pos k)) Q' → Q' = Q) ∧\n      (-(1 / 2 : ℝ) < s.re →\n        ∃ μ : MeasureTheory.ProbabilityMeasure Boundary,\n          IsBoundaryHPLaw s OrbitalBoundary.orbitalLink μ ∧ IsUniqueInvariant Q μ)",
       "signature_token_sha256": "eca6aab4e03e19549d59a026cf67c68ae85e1dcf087d3527a8eddbe7df9cb2c8",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -42,7 +42,7 @@
       "declaration": "HuaPickrellComparator.Boundary.proposition54",
       "signature": "theorem proposition54 :\n  ∀ (K : AdjacentLinks) (links : BoundaryLinks) (P : FiniteFamily)\n    (Q : MarkovSemigroup Boundary),\n    (∀ k, IsSpectralLink (K k)) →\n    (∀ k, IsBoundaryLink (links k)) →\n    (∀ k, IsFeller (P k)) →\n    FiniteCompatible K P →\n    IsFeller Q →\n    BoundaryCompatible links P Q →\n    ∀ (ν : LevelLaws), Coherent K ν →\n    ∀ (μ : ProbabilityMeasure Boundary), ProjectsTo links μ ν →\n    ∀ t : Time,\n      Tendsto (fun k => (BoundaryLift.evolve P t ν k).map (rowEmbedding k)) atTop\n        (𝓝 (boundaryEvolution Q t μ))",
       "signature_token_sha256": "786bcb4621b74134a41eac4e27ee3ba09961a85820f674eec13289825fffa831",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -51,7 +51,7 @@
       "declaration": "HuaPickrellComparator.Boundary.dyson_finite_intertwining",
       "signature": "theorem dyson_finite_intertwining (C : GaussianClock) :\n    FiniteCompatible SpectralLink.kernel C.rowSemigroup",
       "signature_token_sha256": "fb611712daa08f82e1fe2009726b23af6b6c507bae28e36341bb625f458e6cb7",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -60,7 +60,7 @@
       "declaration": "HuaPickrellComparator.Boundary.dyson_boundary_lift",
       "signature": "theorem dyson_boundary_lift (C : GaussianClock) :\n    ∃! Q : MarkovSemigroup Boundary, IsFeller Q ∧\n      ∀ k t, (orbitalLink k).comp (Q.kernel t) = ((C.rowSemigroup k).kernel t).comp (orbitalLink k)",
       "signature_token_sha256": "3d93deb57d21226c77ee43dc43b03e721ab9fca34382327d1c75a2de37eaec5c",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -69,7 +69,7 @@
       "declaration": "HuaPickrellComparator.Boundary.brownianRow_kernel_strict",
       "signature": "theorem brownianRow_kernel_strict (k : ℕ) (t : Time) (ht : 0 < t)\n    (x : StrictY (k+1)) :\n    (brownianClock.rowSemigroup k).kernel t ⟨x.val,x.property.monotone⟩ =\n      (gaussianDyson (k+1) t x).map (fun y => (⟨y.val,y.property.monotone⟩ : Chamber (k+1)))",
       "signature_token_sha256": "1b52fa477aef335a5ab93eee376cc56c69f5176b8be879dd09cd33573376e76a",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -78,7 +78,7 @@
       "declaration": "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict",
       "signature": "theorem ornsteinUhlenbeckRow_kernel_strict (c : ℝ) (hc : 0 < c) (k : ℕ)\n    (t : Time) (ht : 0 < t) (x : StrictY (k+1)) :\n    ((ornsteinUhlenbeckClock c hc).rowSemigroup k).kernel t ⟨x.val,x.property.monotone⟩ =\n      (gaussianDyson (k+1) (ouVariance c t) (dilateStrictRow (ouScale c t) (ouScale_pos c t) x)).map\n        (fun y => (⟨y.val,y.property.monotone⟩ : Chamber (k+1)))",
       "signature_token_sha256": "206376efe8032b7cd8d135d3dfae4a80b2db87bd906b36aa19b4ff76ac336f86",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -87,7 +87,7 @@
       "declaration": "HuaPickrellComparator.Boundary.proposition55",
       "signature": "theorem proposition55 (t : Time) (w : Boundary) :\n    let z := brownianClock.flow t w\n    brownianClock.boundarySemigroup.kernel t w = Measure.dirac z ∧\n      z.val.1 = w.val.1 ∧ z.val.2.1 = w.val.2.1 ∧ z.val.2.2.1 = w.val.2.2.1 ∧\n      z.gamma2 = w.gamma2 + (t : ℝ)",
       "signature_token_sha256": "cf0680120adc7a98366944be392716c51f2a498834d5b3d36ac645f12d3f92bd",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -96,7 +96,7 @@
       "declaration": "HuaPickrellComparator.Boundary.brownianBoundary_no_invariant",
       "signature": "theorem brownianBoundary_no_invariant :\n    ¬ ∃ ν : ProbabilityMeasure Boundary, IsInvariant brownianClock.boundarySemigroup ν",
       "signature_token_sha256": "e006eb37f1474d5f31ac1c950eac562d9a50abc7536071dc2604f7e35b155d1d",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -105,7 +105,7 @@
       "declaration": "HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates",
       "signature": "theorem ornsteinUhlenbeck_boundary_coordinates (c : ℝ) (hc : 0 < c)\n    (t : Time) (w : Boundary) :\n    let C := ornsteinUhlenbeckClock c hc\n    let z := C.flow t w\n    C.boundarySemigroup.kernel t w = Measure.dirac z ∧\n      z.val.1 = (fun i => Real.exp (-c*(t : ℝ)) * w.val.1 i) ∧\n      z.val.2.1 = (fun i => Real.exp (-c*(t : ℝ)) * w.val.2.1 i) ∧\n      z.val.2.2.1 = Real.exp (-c*(t : ℝ)) * w.val.2.2.1 ∧\n      z.gamma2 = Real.exp (-2*c*(t : ℝ)) * w.gamma2 +\n        (1 - Real.exp (-2*c*(t : ℝ))) / (2*c)",
       "signature_token_sha256": "8c7a1abd932a75b3f823e270559a018eb32b87e4c4f5e1d675fe624d9806f367",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -114,7 +114,7 @@
       "declaration": "HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant",
       "signature": "theorem ornsteinUhlenbeckBoundary_unique_invariant {c : ℝ} (hc : 0 < c) :\n    IsUniqueInvariant (ornsteinUhlenbeckClock c hc).boundarySemigroup (equilibriumBoundaryLaw c)",
       "signature_token_sha256": "a98f8f5ab8f1f8173c2dfd375b8e7a59d3cad3adf3d493eb3652f5da555e4d4d",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -123,7 +123,7 @@
       "declaration": "HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow",
       "signature": "theorem tendsto_ornsteinUhlenbeck_flow {c : ℝ} (hc : 0 < c) (w : Boundary) :\n    Tendsto (fun t => (ornsteinUhlenbeckClock c hc).flow t w) atTop\n      (𝓝 (gaussianPoint (equilibriumVariance c)))",
       "signature_token_sha256": "c0c87224edfe03958d4a5b477309b76abe4da128d2b2a1277b4e2df19da0fb68",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -132,7 +132,7 @@
       "declaration": "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant",
       "signature": "theorem ornsteinUhlenbeckRow_unique_invariant {c : ℝ} (hc : 0 < c) (k : ℕ) :\n    IsUniqueInvariant ((ornsteinUhlenbeckClock c hc).rowSemigroup k)\n      (equilibriumRowLaw k (equilibriumVariance c))",
       "signature_token_sha256": "41afa906504e285cb1a4fbf24ef063c5b589bb575addb8c1d7c6c8169776bdaf",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -141,7 +141,7 @@
       "declaration": "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw",
       "signature": "theorem ornsteinUhlenbeckRow_equilibrium_entryLaw (c : ℝ) (hc : 0 < c) (k : ℕ) :\n    (equilibriumRowLaw k (equilibriumVariance c) : Measure (Chamber (k+1))) =\n      (DysonReuse.denseGUEEntryLaw (k+1) 0 (1 / (2*c))).map\n        (orderedSpectrum ∘ MatrixProcess.nativeHermitianEquiv (k+1))",
       "signature_token_sha256": "7c112bbe38731d9c7b724a75bc5792147d4c28d826a7084a52203373a56c9aa5",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Boundary/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -150,7 +150,7 @@
       "declaration": "HuaPickrellComparator.Core.lemma41",
       "signature": "theorem lemma41 {n : ℕ} (s : ℂ) (x : Fin n → ℝ) :\n    (∑ i, generator s n (fun t => vandermonde (Function.update x i t)) (x i)) =\n      eigenvalue s n * vandermonde x",
       "signature_token_sha256": "8063f8a5c6feea5a78c1cabd2b3748930b1aa469c191dfb3f809771454d0f57d",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -159,7 +159,7 @@
       "declaration": "HuaPickrellComparator.Core.lemma42",
       "signature": "theorem lemma42 :\n  ∀ (s : ℂ) (n : ℕ), 0 < n →\n    ∃! P : MarkovSemigroup (Chamber n), IsFiniteHPSemigroup.{u} s n P",
       "signature_token_sha256": "e6e1ccaee4f22c1011e26cd6bdb3939a208f603b39afce914c990348ed869f9d",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -168,7 +168,7 @@
       "declaration": "HuaPickrellComparator.Core.lemma43",
       "signature": "theorem lemma43 :\n  ∀ (s : ℂ) (n : ℕ), 0 < n → ∀ P : MarkovSemigroup (Chamber n),\n    IsFiniteHPSemigroup.{u} s n P → IsFeller P",
       "signature_token_sha256": "8c38d7439f989e0a2005e697853aed28bc198d900398ff8aa12dd237f63e00c6",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -177,7 +177,7 @@
       "declaration": "HuaPickrellComparator.Core.proposition44",
       "signature": "theorem proposition44 :\n  ∀ (s : ℂ) (n : ℕ), 0 < n → -(1 / 2 : ℝ) < s.re →\n    ∀ P : MarkovSemigroup (Chamber n), IsFiniteHPSemigroup.{u} s n P →\n      ∃ μ : ProbabilityMeasure (Chamber n), IsFiniteHPLaw s n μ ∧ IsUniqueInvariant P μ",
       "signature_token_sha256": "606238ade549802f16e39f77587365d65a3df5a2e11fd0c303907613e6b7b02a",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -186,7 +186,7 @@
       "declaration": "HuaPickrellComparator.Core.theorem51",
       "signature": "theorem theorem51 :\n  ∀ (s : ℂ) (n : ℕ), 0 < n →\n    ∀ (P : MarkovSemigroup (Chamber n)) (P' : MarkovSemigroup (Chamber (n + 1)))\n      (K : Kernel (Chamber (n + 1)) (Chamber n)),\n      IsFiniteHPSemigroup.{u} s n P → IsFiniteHPSemigroup.{u} s (n + 1) P' →\n      IsSpectralLink K →\n      ∀ (t : Time) (f : C₀(Chamber n, ℝ)) (x : Chamber (n + 1)),\n        kernelAction (P'.kernel t) (kernelAction K f) x =\n          kernelAction K (kernelAction (P.kernel t) f) x",
       "signature_token_sha256": "09efab88951414deb305885cf7ac1408bae47e2733aa428c0147ca4de002e2c9",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -195,7 +195,7 @@
       "declaration": "HuaPickrellComparator.Core.corollary53",
       "signature": "theorem corollary53 :\n  ∀ (s : ℂ) (P : FiniteFamily) (links : BoundaryLinks),\n    (∀ k, IsFiniteHPSemigroup.{u} s (k + 1) (P k)) →\n    (∀ k, IsBoundaryLink (links k)) →\n    ∃ Q : MarkovSemigroup Boundary,\n      IsFeller Q ∧ BoundaryCompatible links P Q ∧\n      (∀ Q' : MarkovSemigroup Boundary,\n        IsFeller Q' → BoundaryCompatible links P Q' → Q' = Q) ∧\n      (-(1 / 2 : ℝ) < s.re →\n        ∃ μ : ProbabilityMeasure Boundary, IsBoundaryHPLaw s links μ ∧ IsUniqueInvariant Q μ)",
       "signature_token_sha256": "7ac8b2f9e3b1f09e27e1cc41db4b3c696146510ecfadfad9575cae268ee01590",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -204,7 +204,7 @@
       "declaration": "HuaPickrellComparator.Core.feller_lift",
       "signature": "theorem feller_lift :\n  ∀ (K : AdjacentLinks) (links : BoundaryLinks) (P : FiniteFamily),\n    HasFellerBoundary K links → FiniteCompatible K P → (∀ k, IsFeller (P k)) →\n      ∃! Q : MarkovSemigroup Boundary,\n        IsFeller Q ∧ ∀ k t, (links k).comp (Q.kernel t) = ((P k).kernel t).comp (links k)",
       "signature_token_sha256": "0322e5b5f11b6cd2cdd8cc7ea0c20ce27c2837022d6feaf527a5510e553ca0ff",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Core/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -213,7 +213,7 @@
       "declaration": "HuaPickrellComparator.Matrix.lemma71_exists",
       "signature": "theorem lemma71_exists [IsProbabilityMeasure μ]\n    (D : MatrixBrownian20 N Ω μ) (s : ℂ) (X₀ : Matrix (Fin N) (Fin N) ℂ)\n    (hX₀ : X₀.IsHermitian) :\n    ∃ X, IsMatrixSolution20 D s X₀ X",
       "signature_token_sha256": "137697ac99283bf22ca6e003f930409d4bcd6b3384a880c5e61d179dfeadd6da",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Matrix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -222,7 +222,7 @@
       "declaration": "HuaPickrellComparator.Matrix.lemma71_unique",
       "signature": "theorem lemma71_unique [IsProbabilityMeasure μ]\n    {D : MatrixBrownian20 N Ω μ} {s : ℂ} {X₀ : Matrix (Fin N) (Fin N) ℂ}\n    {X Y : Time → Ω → Matrix (Fin N) (Fin N) ℂ}\n    (SX : IsMatrixSolution20 D s X₀ X) (SY : IsMatrixSolution20 D s X₀ Y) :\n    ∀ᵐ ω ∂μ, ∀ t, X t ω = Y t ω",
       "signature_token_sha256": "d8010a65109dca47de0d4118e1f5cabedebe1f326b66ddbc51367c363faacad9",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Matrix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -231,7 +231,7 @@
       "declaration": "HuaPickrellComparator.Matrix.proposition72",
       "signature": "theorem proposition72 (s : ℂ) (N : ℕ) (hs : (-1 / 2 : ℝ) < s.re) :\n    IsProbabilityMeasure (matrixHPEntryLaw s N) ∧\n    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : @Measure Ω mΩ)\n      (hP : @IsProbabilityMeasure Ω mΩ P),\n    letI : MeasurableSpace Ω := mΩ\n    letI : IsProbabilityMeasure P := hP\n    ∃ (D : MatrixBrownian20 N Ω P) (κ : Time → Kernel (HermitianMatrix N) (HermitianMatrix N)),\n      Nonempty (MatrixEquation20KernelsOnBasis D s κ) ∧\n      ∀ t, (κ t).Invariant (matrixHPEntryLaw s N)",
       "signature_token_sha256": "c0a3cb98a4fb9f23fbd876a7efdd1ce7c091d1bd804e7ca8c6e24f9194194a89",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Matrix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -240,7 +240,7 @@
       "declaration": "HuaPickrellComparator.Matrix.proposition73",
       "signature": "theorem proposition73 :\n  ∀ (s : ℂ) (k : ℕ),\n    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (μ : @Measure Ω mΩ)\n      (hμ : @IsProbabilityMeasure Ω mΩ μ),\n      letI : MeasurableSpace Ω := mΩ\n      letI : IsProbabilityMeasure μ := hμ\n      ∃ (D : MatrixBrownian20 (k + 1) Ω μ)\n        (M : MarkovSemigroup (CauchyMoments.HermitianMatrix (k + 1))),\n        Nonempty (MatrixEquation20KernelsOnBasis D s M.kernel) ∧ IsFeller M ∧\n          (∀ (t : Time) (H : Hermitian (k + 1)),\n            ((transportMatrixSemigroup M).kernel t H).map orderedSpectrum =\n              (hpMarkovSemigroup s (k + 1) (Nat.succ_pos k)).kernel t (orderedSpectrum H)) ∧\n          IsFeller (hpMarkovSemigroup s (k + 1) (Nat.succ_pos k))",
       "signature_token_sha256": "77f71db1fed0e14ca4e69ed3a7dea39e9c306899f207aa4711f9139696256adf",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Matrix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -249,7 +249,7 @@
       "declaration": "HuaPickrellComparator.Matrix.proposition72_density",
       "signature": "theorem proposition72_density (s : ℂ) (N : ℕ) :\n    matrixHPEntryLaw s N = (hermitianEntryMeasure N).withDensity (fun H => ENNReal.ofReal\n      ((Matrix.det (hermitianComplexCFC (H : Matrix (Fin N) (Fin N) ℂ) H.isHermitian\n          (fun x : ℝ => (1 + (x : ℂ) * Complex.I) ^ (-s - (N : ℂ)))) *\n        Matrix.det (hermitianComplexCFC (H : Matrix (Fin N) (Fin N) ℂ) H.isHermitian\n          (fun x : ℝ => (1 - (x : ℂ) * Complex.I) ^ (-star s - (N : ℂ))))).re /\n          matrixNormalizer s N))",
       "signature_token_sha256": "4d637392f632955c170c44380999491f8e6b12fbae8cb3e3667ee5ee5735975f",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Matrix/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -258,7 +258,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.proposition61",
       "signature": "theorem proposition61 (s : ℂ) (N : ℕ)\n    (ν : Measure (GTInteriorRow (univ : Set ℝ) N)) [IsProbabilityMeasure ν] :\n    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (μ : @Measure Ω mΩ)\n      (hμ : @IsProbabilityMeasure Ω mΩ μ),\n    letI : MeasurableSpace Ω := mΩ\n    letI : IsProbabilityMeasure μ := hμ\n    ∃ (ℱ : Filtration Time mΩ) (B : ∀ n, Fin (n + 1) → Time → Ω → ℝ)\n      (hB : ∀ n i, IsBrownianReal (B n i) μ) (hBa : ∀ n i, StronglyAdapted ℱ (B n i))\n      (hind : ∀ n i r t, r ≤ t →\n        Indep (MeasurableSpace.comap (fun ω => B n i t ω - B n i r ω) inferInstance) (ℱ r) μ)\n      (ξ : ∀ n, Ω → GTInteriorRow (univ : Set ℝ) n) (z : ∀ n, GTInteriorRow (univ : Set ℝ) n) (X : GTReferenceFamily μ ℱ),\n      (∀ A : Set Ω, μ A = 0 → MeasurableSet[ℱ 0] A) ∧\n      (∀ n, Measurable[ℱ 0] (ξ n)) ∧\n      (μ.map (fun ω => (ξ N ω, lowerRowsAt (fun n _ => ξ n) 0 N ω)) =\n        ν ⊗ₘ lowerRowsLink (fun j => hpLowerLink s (j + 1)) N) ∧\n      iIndepFun (fun (i : HPArrayDriverIndex N) ω t => B i.1.val i.2 t ω) μ ∧\n      IndepFun (fun ω => (ξ N ω, lowerRowsAt (fun n _ => ξ n) 0 N ω))\n        (fun ω (i : HPArrayDriverIndex N) t => B i.1.val i.2 t ω) μ ∧\n      GTSuppliedArray (B := B) (hB := hB) (hBa := hBa) (hind := hind)\n        ξ (rowCoefficients s) N a (drift s 1) X.raw X.lowerPush X.upperPush ∧\n      paperEquation15 (hB := hB) (hBa := hBa) (hind := hind) s N X.raw X.lowerPush X.upperPush ∧\n      HasHPMultilevelLaws μ s N z ν X.raw (fun n t => ((X n).adapted t).mono (ℱ.le t))",
       "signature_token_sha256": "366b8e52bb0ad4902d5cb913a08a2ed454423e003e0eb0f6858aed9b995ba986",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -267,7 +267,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.equation18",
       "signature": "theorem equation18 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}\n    [IsProbabilityMeasure μ] {n : ℕ} (s : ℂ) (D : BrownianBasis n Ω μ) (x : Chamber n)\n    (X : Time → Ω → Chamber n) (h : IsHPSolution s D x X) :\n    IsItôTrajectory D (fun i θ => θ i) (fun i θ => angleNoise (θ i))\n      (angleDrift s n) (angles x) (fun t ω => angles (X t ω))",
       "signature_token_sha256": "bd0fb9f9b0f7ab4e8f8d80ced9f998ae187b5c2a25450cc10bb094d5b91230ad",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -276,7 +276,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.cue_density",
       "signature": "theorem cue_density (k : ℕ) :\n    (paperCUEAngleLaw k : Measure (AngleChamber (k+1))).map Subtype.val =\n      ((volume : Measure (Fin (k+1) → ℝ)).restrict (orderedCut (k+1))).withDensity\n        (fun θ => (cueAngleNormalizer (k+1))⁻¹ * ENNReal.ofReal (cueAngleWeight θ))",
       "signature_token_sha256": "9c628899bf36bf863110e10b467529fa8c15fdf26d1ef0b6a64487706edf5ede",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -285,7 +285,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.cue_invariant",
       "signature": "theorem cue_invariant (k : ℕ) :\n    IsInvariant (angleSemigroup (canonicalFiniteFamily 0 k)) (paperCUEAngleLaw k)",
       "signature_token_sha256": "9ec0ebd1db47f432f0b5b08ba240a190d702421bfe9ddf3eedc428ecf789d8ed",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -294,7 +294,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.cue_gibbs_coherence",
       "signature": "theorem cue_gibbs_coherence (N : ℕ) :\n    (paperCUEGibbsLaw (N+1)).map Prod.snd = paperCUEGibbsLaw N",
       "signature_token_sha256": "e33fd1f0414c5cb36f46ef9c5df6fd7493cbe22718ae47c871a416a91da4fe32",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     },
@@ -303,7 +303,7 @@
       "declaration": "HuaPickrellComparator.Multilevel.cue_gibbs_evolution",
       "signature": "theorem cue_gibbs_evolution (N : ℕ) :\n    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (μ : @Measure Ω mΩ)\n      (hμ : @IsProbabilityMeasure Ω mΩ μ),\n    letI : MeasurableSpace Ω := mΩ\n    letI : IsProbabilityMeasure μ := hμ\n    ∃ (ℱ : Filtration Time mΩ) (B : ∀ n, Fin (n+1) → Time → Ω → ℝ)\n      (hB : ∀ n i, IsBrownianReal (B n i) μ) (hBa : ∀ n i, StronglyAdapted ℱ (B n i))\n      (hind : ∀ n i r t, r ≤ t → Indep\n        (MeasurableSpace.comap (fun ω => B n i t ω - B n i r ω) inferInstance) (ℱ r) μ)\n      (X : GTReferenceFamily μ ℱ),\n      iIndepFun (fun (i : HPArrayDriverIndex N) ω t => B i.1.val i.2 t ω) μ ∧\n      paperEquation15 (hB := hB) (hBa := hBa) (hind := hind) 0 N X.raw X.lowerPush X.upperPush ∧\n      ∀ t : Time,\n        let Y := fun n t ω => angle ∘ X.raw n t ω\n        μ.map (fun ω => (Y N t ω, lowerRowsAt Y t N ω)) = paperCUEGibbsLaw N",
       "signature_token_sha256": "ec17f83a5155eda1865dcc72958a297b3b2b2ceab9da22e92734c013235d4b79",
-      "proof_status": "proved in historical source; packaged source not freshly compiled",
+      "proof_status": "proved",
       "context_module": "comparators/PaperComparator/Multilevel/Challenge.lean",
       "external_mathematical_hypotheses": "All hypotheses appear in the literal signature and imported structures. See CORRESPONDENCE.md for canonical discharges and scope."
     }
@@ -315,5 +315,9 @@
     "HuaPickrell/Statements.lean",
     "comparators/PaperComparator/Boundary/Objects.lean",
     "comparators/PaperComparator/Multilevel/Objects.lean"
-  ]
+  ],
+  "compilation_evidence": {
+    "source_commit": "be453feaeb5b237b9437c48a1c95a85b00e9a431",
+    "results": "verification/evidence/clean-build/results.json"
+  }
 }

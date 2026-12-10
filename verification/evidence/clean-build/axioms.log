@@ -1,0 +1,295 @@
+HuaPickrellComparator.Appendix.lemma81 : ∀ (s : ℂ) (k : ℕ) (t : HuaPickrell.Time),
+  0 < t →
+    ∀ (x y : ℝ),
+      -deriv (fun a => ∫ (z : ℝ) in Set.Iic y, HuaPickrell.ScalarGauge.primalDensity s (k + 1) t a z) x =
+        HuaPickrell.ScalarGauge.dualDensity s (k + 1) t y x
+'HuaPickrellComparator.Appendix.lemma81' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Appendix.equation13_strict : ∀ (s : ℂ) (k : ℕ),
+  ∃ Q q,
+    HuaPickrell.IsScalarDiffusion (HuaPickrell.dualDrift s (k + 2)) Q q ∧
+      ∀ (t : HuaPickrell.Time),
+        0 < t →
+          ∀ (x : HuaPickrell.Chamber (k + 2)),
+            HuaPickrell.Strict x →
+              ∀ (z : HuaPickrell.Chamber (k + 1)),
+                HuaPickrell.Strict z →
+                  ∫⁻ (y : HuaPickrell.Chamber (k + 2)),
+                      ENNReal.ofReal
+                        (HuaPickrell.karlinMcGregor (HuaPickrell.ScalarGauge.primalDensity s (k + 2)) t x y *
+                          HuaPickrell.weightedLinkDensity s y z) ∂HuaPickrell.chamberVolume (k + 2) =
+                    ∫⁻ (y : HuaPickrell.Chamber (k + 1)),
+                      ENNReal.ofReal
+                        (HuaPickrell.weightedLinkDensity s x y *
+                          HuaPickrell.karlinMcGregor q t y z) ∂HuaPickrell.chamberVolume (k + 1)
+'HuaPickrellComparator.Appendix.equation13_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.corollary52 : ∀ (s : ℂ) (hs : -(1 / 2) < s.re),
+  HuaPickrell.Coherent HuaPickrell.OrbitalBoundary.orbitalAdjacent fun k => HuaPickrell.finiteHPLaw s (k + 1) ⋯ hs
+'HuaPickrellComparator.Boundary.corollary52' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.canonical_corollary53 : ∀ (s : ℂ),
+  ∃ Q,
+    HuaPickrell.IsFeller Q ∧
+      HuaPickrell.BoundaryCompatible HuaPickrell.OrbitalBoundary.orbitalLink
+          (fun k => HuaPickrell.hpMarkovSemigroup s (k + 1) ⋯) Q ∧
+        (∀ (Q' : HuaPickrell.MarkovSemigroup HuaPickrell.Boundary),
+            HuaPickrell.IsFeller Q' →
+              HuaPickrell.BoundaryCompatible HuaPickrell.OrbitalBoundary.orbitalLink
+                  (fun k => HuaPickrell.hpMarkovSemigroup s (k + 1) ⋯) Q' →
+                Q' = Q) ∧
+          (-(1 / 2) < s.re →
+            ∃ μ,
+              HuaPickrell.IsBoundaryHPLaw s HuaPickrell.OrbitalBoundary.orbitalLink μ ∧
+                HuaPickrell.IsUniqueInvariant Q μ)
+'HuaPickrellComparator.Boundary.canonical_corollary53' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.proposition54 : ∀ (K : HuaPickrell.AdjacentLinks) (links : HuaPickrell.BoundaryLinks)
+  (P : HuaPickrell.FiniteFamily) (Q : HuaPickrell.MarkovSemigroup HuaPickrell.Boundary),
+  (∀ (k : ℕ), HuaPickrell.IsSpectralLink (K k)) →
+    (∀ (k : ℕ), HuaPickrell.IsBoundaryLink (links k)) →
+      (∀ (k : ℕ), HuaPickrell.IsFeller (P k)) →
+        HuaPickrell.FiniteCompatible K P →
+          HuaPickrell.IsFeller Q →
+            HuaPickrell.BoundaryCompatible links P Q →
+              ∀ (ν : HuaPickrell.LevelLaws),
+                HuaPickrell.Coherent K ν →
+                  ∀ (μ : MeasureTheory.ProbabilityMeasure HuaPickrell.Boundary),
+                    HuaPickrell.ProjectsTo links μ ν →
+                      ∀ (t : HuaPickrell.Time),
+                        Filter.Tendsto
+                          (fun k =>
+                            (HuaPickrell.BoundaryLift.evolve P t ν k).map
+                              (HuaPickrell.BoundaryApproximation.rowEmbedding k))
+                          Filter.atTop (nhds (HuaPickrell.BoundaryApproximation.boundaryEvolution Q t μ))
+'HuaPickrellComparator.Boundary.proposition54' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.dyson_finite_intertwining : ∀ (C : HuaPickrell.Dyson.GaussianClock),
+  HuaPickrell.FiniteCompatible HuaPickrell.SpectralLink.kernel C.rowSemigroup
+'HuaPickrellComparator.Boundary.dyson_finite_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.dyson_boundary_lift : ∀ (C : HuaPickrell.Dyson.GaussianClock),
+  ∃! Q,
+    HuaPickrell.IsFeller Q ∧
+      ∀ (k : ℕ) (t : HuaPickrell.Time),
+        (HuaPickrell.OrbitalBoundary.orbitalLink k).comp (Q.kernel t) =
+          ((C.rowSemigroup k).kernel t).comp (HuaPickrell.OrbitalBoundary.orbitalLink k)
+'HuaPickrellComparator.Boundary.dyson_boundary_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.brownianRow_kernel_strict : ∀ (k : ℕ) (t : HuaPickrell.Time),
+  0 < t →
+    ∀ (x : InterlacingDiffusions.StrictY (k + 1)),
+      ((HuaPickrell.Dyson.brownianClock.rowSemigroup k).kernel t) ⟨↑x, ⋯⟩ =
+        MeasureTheory.Measure.map (fun y => ⟨↑y, ⋯⟩) ((InterlacingDiffusions.gaussianDyson (k + 1) t) x)
+'HuaPickrellComparator.Boundary.brownianRow_kernel_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict : ∀ (c : ℝ) (hc : 0 < c) (k : ℕ)
+  (t : HuaPickrell.Time),
+  0 < t →
+    ∀ (x : InterlacingDiffusions.StrictY (k + 1)),
+      (((HuaPickrell.Dyson.ornsteinUhlenbeckClock c hc).rowSemigroup k).kernel t) ⟨↑x, ⋯⟩ =
+        MeasureTheory.Measure.map (fun y => ⟨↑y, ⋯⟩)
+          ((InterlacingDiffusions.gaussianDyson (k + 1) (HuaPickrell.Dyson.ouVariance c t))
+            (HuaPickrell.Dyson.dilateStrictRow (HuaPickrell.Dyson.ouScale c t) ⋯ x))
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HuaPickrellComparator.Boundary.proposition55 : ∀ (t : HuaPickrell.Time) (w : HuaPickrell.Boundary),
+  have z := HuaPickrell.Dyson.brownianClock.flow t w;
+  (HuaPickrell.Dyson.brownianClock.boundarySemigroup.kernel t) w = MeasureTheory.Measure.dirac z ∧
+    (↑z).1 = (↑w).1 ∧ (↑z).2.1 = (↑w).2.1 ∧ (↑z).2.2.1 = (↑w).2.2.1 ∧ z.gamma2 = w.gamma2 + ↑t
+'HuaPickrellComparator.Boundary.proposition55' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Boundary.brownianBoundary_no_invariant : ¬∃ ν,
+    HuaPickrell.IsInvariant HuaPickrell.Dyson.brownianClock.boundarySemigroup ν
+'HuaPickrellComparator.Boundary.brownianBoundary_no_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates : ∀ (c : ℝ) (hc : 0 < c) (t : HuaPickrell.Time)
+  (w : HuaPickrell.Boundary),
+  have C := HuaPickrell.Dyson.ornsteinUhlenbeckClock c hc;
+  have z := C.flow t w;
+  (C.boundarySemigroup.kernel t) w = MeasureTheory.Measure.dirac z ∧
+    ((↑z).1 = fun i => Real.exp (-c * ↑t) * (↑w).1 i) ∧
+      ((↑z).2.1 = fun i => Real.exp (-c * ↑t) * (↑w).2.1 i) ∧
+        (↑z).2.2.1 = Real.exp (-c * ↑t) * (↑w).2.2.1 ∧
+          z.gamma2 = Real.exp (-2 * c * ↑t) * w.gamma2 + (1 - Real.exp (-2 * c * ↑t)) / (2 * c)
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant : ∀ {c : ℝ} (hc : 0 < c),
+  HuaPickrell.IsUniqueInvariant (HuaPickrell.Dyson.ornsteinUhlenbeckClock c hc).boundarySemigroup
+    (HuaPickrellComparator.Boundary.equilibriumBoundaryLaw c)
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow : ∀ {c : ℝ} (hc : 0 < c) (w : HuaPickrell.Boundary),
+  Filter.Tendsto (fun t => (HuaPickrell.Dyson.ornsteinUhlenbeckClock c hc).flow t w) Filter.atTop
+    (nhds (HuaPickrell.Dyson.gaussianPoint (HuaPickrellComparator.Boundary.equilibriumVariance c)))
+'HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant : ∀ {c : ℝ} (hc : 0 < c) (k : ℕ),
+  HuaPickrell.IsUniqueInvariant ((HuaPickrell.Dyson.ornsteinUhlenbeckClock c hc).rowSemigroup k)
+    (HuaPickrellComparator.Boundary.equilibriumRowLaw k (HuaPickrellComparator.Boundary.equilibriumVariance c))
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw : ∀ (c : ℝ),
+  0 < c →
+    ∀ (k : ℕ),
+      ↑(HuaPickrellComparator.Boundary.equilibriumRowLaw k (HuaPickrellComparator.Boundary.equilibriumVariance c)) =
+        MeasureTheory.Measure.map
+          (HuaPickrell.orderedSpectrum ∘ ⇑(HuaPickrell.MatrixProcess.nativeHermitianEquiv (k + 1)))
+          (HuaPickrell.DysonReuse.denseGUEEntryLaw (k + 1) 0 (1 / (2 * c)))
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HuaPickrellComparator.Core.lemma41 : ∀ {n : ℕ} (s : ℂ) (x : Fin n → ℝ),
+  ∑ i, HuaPickrell.generator s n (fun t => HuaPickrell.vandermonde (Function.update x i t)) (x i) =
+    HuaPickrell.eigenvalue s n * HuaPickrell.vandermonde x
+'HuaPickrellComparator.Core.lemma41' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.lemma42 : ∀ (s : ℂ) (n : ℕ), 0 < n → ∃! P, HuaPickrell.IsFiniteHPSemigroup s n P
+'HuaPickrellComparator.Core.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.lemma43 : ∀ (s : ℂ) (n : ℕ),
+  0 < n →
+    ∀ (P : HuaPickrell.MarkovSemigroup (HuaPickrell.Chamber n)),
+      HuaPickrell.IsFiniteHPSemigroup s n P → HuaPickrell.IsFeller P
+'HuaPickrellComparator.Core.lemma43' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.proposition44 : ∀ (s : ℂ) (n : ℕ),
+  0 < n →
+    -(1 / 2) < s.re →
+      ∀ (P : HuaPickrell.MarkovSemigroup (HuaPickrell.Chamber n)),
+        HuaPickrell.IsFiniteHPSemigroup s n P → ∃ μ, HuaPickrell.IsFiniteHPLaw s n μ ∧ HuaPickrell.IsUniqueInvariant P μ
+'HuaPickrellComparator.Core.proposition44' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.theorem51 : ∀ (s : ℂ) (n : ℕ),
+  0 < n →
+    ∀ (P : HuaPickrell.MarkovSemigroup (HuaPickrell.Chamber n))
+      (P' : HuaPickrell.MarkovSemigroup (HuaPickrell.Chamber (n + 1)))
+      (K : ProbabilityTheory.Kernel (HuaPickrell.Chamber (n + 1)) (HuaPickrell.Chamber n)),
+      HuaPickrell.IsFiniteHPSemigroup s n P →
+        HuaPickrell.IsFiniteHPSemigroup s (n + 1) P' →
+          HuaPickrell.IsSpectralLink K →
+            ∀ (t : HuaPickrell.Time) (f : ZeroAtInftyContinuousMap (HuaPickrell.Chamber n) ℝ)
+              (x : HuaPickrell.Chamber (n + 1)),
+              HuaPickrell.kernelAction (P'.kernel t) (HuaPickrell.kernelAction K ⇑f) x =
+                HuaPickrell.kernelAction K (HuaPickrell.kernelAction (P.kernel t) ⇑f) x
+'HuaPickrellComparator.Core.theorem51' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.corollary53 : ∀ (s : ℂ) (P : HuaPickrell.FiniteFamily) (links : HuaPickrell.BoundaryLinks),
+  (∀ (k : ℕ), HuaPickrell.IsFiniteHPSemigroup s (k + 1) (P k)) →
+    (∀ (k : ℕ), HuaPickrell.IsBoundaryLink (links k)) →
+      ∃ Q,
+        HuaPickrell.IsFeller Q ∧
+          HuaPickrell.BoundaryCompatible links P Q ∧
+            (∀ (Q' : HuaPickrell.MarkovSemigroup HuaPickrell.Boundary),
+                HuaPickrell.IsFeller Q' → HuaPickrell.BoundaryCompatible links P Q' → Q' = Q) ∧
+              (-(1 / 2) < s.re → ∃ μ, HuaPickrell.IsBoundaryHPLaw s links μ ∧ HuaPickrell.IsUniqueInvariant Q μ)
+'HuaPickrellComparator.Core.corollary53' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Core.feller_lift : ∀ (K : HuaPickrell.AdjacentLinks) (links : HuaPickrell.BoundaryLinks)
+  (P : HuaPickrell.FiniteFamily),
+  HuaPickrell.HasFellerBoundary K links →
+    HuaPickrell.FiniteCompatible K P →
+      (∀ (k : ℕ), HuaPickrell.IsFeller (P k)) →
+        ∃! Q,
+          HuaPickrell.IsFeller Q ∧
+            ∀ (k : ℕ) (t : HuaPickrell.Time), (links k).comp (Q.kernel t) = ((P k).kernel t).comp (links k)
+'HuaPickrellComparator.Core.feller_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HuaPickrellComparator.Matrix.lemma71_exists : ∀ {N : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure μ]
+  (D : HuaPickrell.MatrixProcess.MatrixBrownian20 N Ω μ) (s : ℂ) (X₀ : Matrix (Fin N) (Fin N) ℂ),
+  X₀.IsHermitian → ∃ X, HuaPickrell.MatrixProcess.IsMatrixSolution20 D s X₀ X
+'HuaPickrellComparator.Matrix.lemma71_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HuaPickrellComparator.Matrix.lemma71_unique : ∀ {N : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure μ]
+  {D : HuaPickrell.MatrixProcess.MatrixBrownian20 N Ω μ} {s : ℂ} {X₀ : Matrix (Fin N) (Fin N) ℂ}
+  {X Y : HuaPickrell.Time → Ω → Matrix (Fin N) (Fin N) ℂ},
+  HuaPickrell.MatrixProcess.IsMatrixSolution20 D s X₀ X →
+    HuaPickrell.MatrixProcess.IsMatrixSolution20 D s X₀ Y → ∀ᵐ (ω : Ω) ∂μ, ∀ (t : HuaPickrell.Time), X t ω = Y t ω
+'HuaPickrellComparator.Matrix.lemma71_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Matrix.proposition72 : ∀ (s : ℂ) (N : ℕ),
+  -1 / 2 < s.re →
+    MeasureTheory.IsProbabilityMeasure (HuaPickrell.MatrixProcess.matrixHPEntryLaw s N) ∧
+      ∃ Ω mΩ P,
+        ∃ (hP : MeasureTheory.IsProbabilityMeasure P),
+          ∃ D κ,
+            Nonempty (HuaPickrell.MatrixProcess.MatrixEquation20KernelsOnBasis D s κ) ∧
+              ∀ (t : HuaPickrell.Time), (κ t).Invariant (HuaPickrell.MatrixProcess.matrixHPEntryLaw s N)
+'HuaPickrellComparator.Matrix.proposition72' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Matrix.proposition73 : ∀ (s : ℂ) (k : ℕ),
+  ∃ Ω mΩ μ,
+    ∃ (hμ : MeasureTheory.IsProbabilityMeasure μ),
+      ∃ D M,
+        Nonempty (HuaPickrell.MatrixProcess.MatrixEquation20KernelsOnBasis D s M.kernel) ∧
+          HuaPickrell.IsFeller M ∧
+            (∀ (t : HuaPickrell.Time) (H : HuaPickrell.Hermitian (k + 1)),
+                MeasureTheory.Measure.map HuaPickrell.orderedSpectrum
+                    (((HuaPickrell.MatrixProcess.transportMatrixSemigroup M).kernel t) H) =
+                  ((HuaPickrell.hpMarkovSemigroup s (k + 1) ⋯).kernel t) (HuaPickrell.orderedSpectrum H)) ∧
+              HuaPickrell.IsFeller (HuaPickrell.hpMarkovSemigroup s (k + 1) ⋯)
+'HuaPickrellComparator.Matrix.proposition73' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Matrix.proposition72_density : ∀ (s : ℂ) (N : ℕ),
+  HuaPickrell.MatrixProcess.matrixHPEntryLaw s N =
+    (CauchyMoments.hermitianEntryMeasure N).withDensity fun H =>
+      ENNReal.ofReal
+        (((CauchyMoments.hermitianComplexCFC ↑H ⋯ fun x => (1 + ↑x * Complex.I) ^ (-s - ↑N)).det *
+              (CauchyMoments.hermitianComplexCFC ↑H ⋯ fun x => (1 - ↑x * Complex.I) ^ (-star s - ↑N)).det).re /
+          MatrixBougerol.HuaPickrellMatrix.matrixNormalizer s N)
+'HuaPickrellComparator.Matrix.proposition72_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Multilevel.proposition61 : ∀ (s : ℂ) (N : ℕ)
+  (ν : MeasureTheory.Measure (InterlacingDiffusions.Stochastic.ScalarStartLaw.GTInteriorRow Set.univ N))
+  [MeasureTheory.IsProbabilityMeasure ν],
+  ∃ Ω mΩ μ,
+    ∃ (hμ : MeasureTheory.IsProbabilityMeasure μ),
+      ∃ ℱ B,
+        ∃ (hB : ∀ (n : ℕ) (i : Fin (n + 1)), ProbabilityTheory.IsBrownianReal (B n i) μ) (hBa :
+          ∀ (n : ℕ) (i : Fin (n + 1)), MeasureTheory.StronglyAdapted ℱ (B n i)) (hind :
+          ∀ (n : ℕ) (i : Fin (n + 1)) (r t : HuaPickrell.Time),
+            r ≤ t →
+              ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B n i t ω - B n i r ω) inferInstance) (↑ℱ r) μ),
+          ∃ ξ z X,
+            (∀ (A : Set Ω), μ A = 0 → MeasurableSet A) ∧
+              (∀ (n : ℕ), Measurable (ξ n)) ∧
+                MeasureTheory.Measure.map
+                      (fun ω => (ξ N ω, InterlacingDiffusions.Multilevel.lowerRowsAt (fun n x => ξ n) 0 N ω)) μ =
+                    ν.compProd
+                      (InterlacingDiffusions.Multilevel.lowerRowsLink
+                        (fun j => HuaPickrell.Multilevel.hpLowerLink s (j + 1)) N) ∧
+                  ProbabilityTheory.iIndepFun (fun i ω t => B (↑i.fst) i.snd t ω) μ ∧
+                    ProbabilityTheory.IndepFun
+                        (fun ω => (ξ N ω, InterlacingDiffusions.Multilevel.lowerRowsAt (fun n x => ξ n) 0 N ω))
+                        (fun ω i t => B (↑i.fst) i.snd t ω) μ ∧
+                      InterlacingDiffusions.Stochastic.ScalarStartLaw.GTSuppliedArray ξ
+                          (HuaPickrell.Multilevel.rowCoefficients s) N HuaPickrell.a (HuaPickrell.drift s 1) X.raw
+                          X.lowerPush X.upperPush ∧
+                        HuaPickrellComparator.Multilevel.paperEquation15 s N X.raw X.lowerPush X.upperPush ∧
+                          HuaPickrell.Multilevel.HasHPMultilevelLaws μ s N z ν X.raw ⋯
+'HuaPickrellComparator.Multilevel.proposition61' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HuaPickrellComparator.Multilevel.equation18 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] {n : ℕ} (s : ℂ) (D : HuaPickrell.BrownianBasis n Ω μ)
+  (x : HuaPickrell.Chamber n) (X : HuaPickrell.Time → Ω → HuaPickrell.Chamber n),
+  HuaPickrell.IsHPSolution s D x X →
+    HuaPickrell.IsItôTrajectory D (fun i θ => θ i) (fun i θ => HuaPickrell.Cayley.angleNoise (θ i))
+      (HuaPickrell.Cayley.angleDrift s n) (HuaPickrell.Cayley.angles x) fun t ω => HuaPickrell.Cayley.angles (X t ω)
+'HuaPickrellComparator.Multilevel.equation18' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Multilevel.cue_density : ∀ (k : ℕ),
+  MeasureTheory.Measure.map Subtype.val ↑(HuaPickrellComparator.Multilevel.paperCUEAngleLaw k) =
+    (MeasureTheory.volume.restrict (HuaPickrell.Cayley.orderedCut (k + 1))).withDensity fun θ =>
+      (HuaPickrell.Cayley.cueAngleNormalizer (k + 1))⁻¹ * ENNReal.ofReal (HuaPickrell.Cayley.cueAngleWeight θ)
+'HuaPickrellComparator.Multilevel.cue_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Multilevel.cue_invariant : ∀ (k : ℕ),
+  HuaPickrell.IsInvariant (HuaPickrell.Cayley.angleSemigroup (HuaPickrell.canonicalFiniteFamily 0 k))
+    (HuaPickrellComparator.Multilevel.paperCUEAngleLaw k)
+'HuaPickrellComparator.Multilevel.cue_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Multilevel.cue_gibbs_coherence : ∀ (N : ℕ),
+  MeasureTheory.Measure.map Prod.snd (HuaPickrellComparator.Multilevel.paperCUEGibbsLaw (N + 1)) =
+    HuaPickrellComparator.Multilevel.paperCUEGibbsLaw N
+'HuaPickrellComparator.Multilevel.cue_gibbs_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+HuaPickrellComparator.Multilevel.cue_gibbs_evolution : ∀ (N : ℕ),
+  ∃ Ω mΩ μ,
+    ∃ (hμ : MeasureTheory.IsProbabilityMeasure μ),
+      ∃ ℱ B,
+        ∃ (hB : ∀ (n : ℕ) (i : Fin (n + 1)), ProbabilityTheory.IsBrownianReal (B n i) μ) (hBa :
+          ∀ (n : ℕ) (i : Fin (n + 1)), MeasureTheory.StronglyAdapted ℱ (B n i)) (hind :
+          ∀ (n : ℕ) (i : Fin (n + 1)) (r t : HuaPickrell.Time),
+            r ≤ t →
+              ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B n i t ω - B n i r ω) inferInstance) (↑ℱ r) μ),
+          ∃ X,
+            ProbabilityTheory.iIndepFun (fun i ω t => B (↑i.fst) i.snd t ω) μ ∧
+              HuaPickrellComparator.Multilevel.paperEquation15 0 N X.raw X.lowerPush X.upperPush ∧
+                ∀ (t : HuaPickrell.Time),
+                  have Y := fun n t ω => HuaPickrell.Cayley.angle ∘ X.raw n t ω;
+                  MeasureTheory.Measure.map (fun ω => (Y N t ω, InterlacingDiffusions.Multilevel.lowerRowsAt Y t N ω))
+                      μ =
+                    HuaPickrellComparator.Multilevel.paperCUEGibbsLaw N
+'HuaPickrellComparator.Multilevel.cue_gibbs_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]

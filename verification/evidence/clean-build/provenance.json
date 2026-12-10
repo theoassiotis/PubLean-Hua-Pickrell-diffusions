@@ -1,0 +1,32 @@
+[
+  {
+    "file": "ordinary.log.gz",
+    "raw_sha256": "fd236736191347526ed0584aa9b091dd3d878c7c27706b9788d0918f2335985a",
+    "public_sha256": "7881656d3daef95c70e0bcfcca9276f66d5cacba81653ac3646d677d97ec69bf",
+    "transformation": "UTF-8 log with workspace path labels substituted; gzip with deterministic timestamp"
+  },
+  {
+    "file": "solutions-build.log.gz",
+    "raw_sha256": "9c555ea4952d033f5c9d9c2803069814856cf0dc33f1856290082e2b0bb56edc",
+    "public_sha256": "d9a7dd78d354e0e6be0a0d43c7b9115ba0c15702cb33e97e6ef4e9e845a50227",
+    "transformation": "UTF-8 log with workspace path labels substituted; gzip with deterministic timestamp"
+  },
+  {
+    "file": "axioms.log",
+    "raw_sha256": "2cb39209ad7c25e3ecc45120094fb2025d192a30129cbfcb3570c8fe273c9deb",
+    "public_sha256": "2cb39209ad7c25e3ecc45120094fb2025d192a30129cbfcb3570c8fe273c9deb",
+    "transformation": "UTF-8 log with workspace path labels substituted"
+  },
+  {
+    "file": "checks.log",
+    "raw_sha256": "060180fca4f266015fd3b752d216c297936cf1c60b57dd8fc34ebf4bee1dee68",
+    "public_sha256": "060180fca4f266015fd3b752d216c297936cf1c60b57dd8fc34ebf4bee1dee68",
+    "transformation": "UTF-8 log with workspace path labels substituted"
+  },
+  {
+    "file": "inputs.log",
+    "raw_sha256": "5bafa50be770be87d5e25660ac1a15d38aee83d828fb6513c8b4058546f6b9ac",
+    "public_sha256": "5bafa50be770be87d5e25660ac1a15d38aee83d828fb6513c8b4058546f6b9ac",
+    "transformation": "UTF-8 log with workspace path labels substituted"
+  }
+]

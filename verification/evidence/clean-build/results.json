@@ -1,0 +1,28 @@
+{
+  "source_commit": "be453feaeb5b237b9437c48a1c95a85b00e9a431",
+  "date": "2026-12-10",
+  "commands": [
+    {
+      "command": "lake build",
+      "exit": 0,
+      "started": "2026-12-10T12:45:33Z",
+      "ended": "2026-12-10T13:51:31Z",
+      "jobs": 6801
+    },
+    {
+      "command": "bash scripts/verify.sh",
+      "exit": 0,
+      "started": "2026-12-10T13:51:31Z",
+      "ended": "2026-12-10T13:52:23Z",
+      "solution_build_jobs": 6809,
+      "axiom_targets": 34
+    }
+  ],
+  "compiler": "Lean 4.35.0, eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lake": "5.0.0-src+eb6cafb",
+  "platform": "Linux x86_64",
+  "python": "3.12.14",
+  "isolation": "Fresh clone of the uploaded source; no root or bundled companion compiled artifacts before build; pinned public Git sources freshly fetched and public dependency build caches mounted read-only. Host root read-only. Owned temporary compiler IR/setup directories use private memory-backed mounts.",
+  "concurrency": "LEAN_NUM_THREADS=2; four-core allocation, 16 GiB memory limit",
+  "source_identifier": "8e4b5a35655caf3478f509a62163bfb281895b83a512996b03a586686343adae"
+}
