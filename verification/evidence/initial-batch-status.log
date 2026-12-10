@@ -1,0 +1,7 @@
+Pin and placeholder checks passed. 34 targets selected.
+core-all exit 0
+appendix-all exit 0
+boundary-all exit 1
+multilevel-all exit 0
+matrix-all exit 0
+Initial suite batch exit: 1 (Boundary comparison failed)

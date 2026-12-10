@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PaperComparator.Multilevel.Challenge",
+  "solution_module": "PaperComparator.Multilevel.Solution",
+  "theorem_names": [
+    "HuaPickrellComparator.Multilevel.proposition61",
+    "HuaPickrellComparator.Multilevel.equation18",
+    "HuaPickrellComparator.Multilevel.cue_density",
+    "HuaPickrellComparator.Multilevel.cue_invariant",
+    "HuaPickrellComparator.Multilevel.cue_gibbs_coherence",
+    "HuaPickrellComparator.Multilevel.cue_gibbs_evolution"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

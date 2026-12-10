@@ -1,0 +1,31 @@
+name = "huaPickrellDiffusions"
+version = "0.1.0"
+defaultTargets = ["HuaPickrell"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "laguerrePilot"
+path = "vendor/Laguerre"
+
+[[lean_lib]]
+name = "HuaPickrell"
+
+[[require]]
+name = "leanInterlacingDiffusions"
+path = "vendor/InterlacingDiffusions"
+
+[[require]]
+name = "lean-orbital-beta"
+path = "vendor/OrbitalBeta"
+
+# Optional audit modules. The default targets exclude the challenge placeholders.
+[[lean_lib]]
+name = "PaperComparator"
+srcDir = "comparators"

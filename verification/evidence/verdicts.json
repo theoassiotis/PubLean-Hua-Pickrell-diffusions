@@ -1,0 +1,79 @@
+{
+  "appendix-all": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 585,
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "raw_log_sha256": "9105d04372cc45ee0615e8a7ac8b9f9212bf4b051cd8755eb9fc9135e7b9ab83"
+  },
+  "boundary-all": {
+    "exit": 1,
+    "accepted": false,
+    "seconds": 145,
+    "kernels": [],
+    "raw_log_sha256": "65ba89fc888dcf6e0271870d7dd42ca1f9794ad4b38e5daa8f42b1178056c0ab"
+  },
+  "core-all": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 754,
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "raw_log_sha256": "be425fe50ba6a1b31ca27c5cca78894fd6bf4e55f5fe236f71380ab2d5d19e61"
+  },
+  "matrix-all": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 784,
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "raw_log_sha256": "ee4adbcaab0f35293bc8e6d0a4e4c574e8217c960df6c932f8b3f2e98848f89f"
+  },
+  "multilevel-all": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 960,
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "raw_log_sha256": "c48a2c7e6d38a8ae0c41bac7d98a0790782b5f3e6786f7ff7dac45dd3c078948"
+  },
+  "boundary-recheck-all": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 828,
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "raw_log_sha256": "c0bba19c9f5c3f913db6c95a4e897cb7183a6f4600c7a4fb408701ec3c028d89"
+  }
+}

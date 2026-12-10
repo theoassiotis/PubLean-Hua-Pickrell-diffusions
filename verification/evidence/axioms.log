@@ -1,0 +1,48 @@
+'HuaPickrellComparator.Core.lemma41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.lemma43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.proposition44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.theorem51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.corollary53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Core.feller_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Appendix.lemma81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Appendix.equation13_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.corollary52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.canonical_corollary53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.proposition54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.dyson_finite_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.dyson_boundary_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.brownianRow_kernel_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.proposition55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Boundary.brownianBoundary_no_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HuaPickrellComparator.Multilevel.proposition61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Multilevel.equation18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Multilevel.cue_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Multilevel.cue_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Multilevel.cue_gibbs_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Multilevel.cue_gibbs_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Matrix.lemma71_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Matrix.lemma71_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Matrix.proposition72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Matrix.proposition73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuaPickrellComparator.Matrix.proposition72_density' depends on axioms: [propext, Classical.choice, Quot.sound]

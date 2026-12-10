@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PaperComparator.Core.Challenge",
+  "solution_module": "PaperComparator.Core.Solution",
+  "theorem_names": [
+    "HuaPickrellComparator.Core.lemma41",
+    "HuaPickrellComparator.Core.lemma42",
+    "HuaPickrellComparator.Core.lemma43",
+    "HuaPickrellComparator.Core.proposition44",
+    "HuaPickrellComparator.Core.theorem51",
+    "HuaPickrellComparator.Core.corollary53",
+    "HuaPickrellComparator.Core.feller_lift"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

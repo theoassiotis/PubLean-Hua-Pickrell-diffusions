@@ -1,0 +1,35 @@
+Command: timeout 24m lake comparator --config comparators/config/core.json --paranoid
+Started: 2026-12-06T14:01:06Z
+Ended: 2026-12-06T14:13:40Z
+Exit: 0
+
+Resolving dependencies
+Building PaperComparator.Core.Challenge
+warning: comparators/PaperComparator/Core/Challenge.lean:14:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:19:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:24:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:29:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:35:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:46:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Core/Challenge.lean:58:8: declaration uses `sorry`
+Build completed successfully (3906 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Core.lemma41, HuaPickrellComparator.Core.lemma42, HuaPickrellComparator.Core.lemma43, HuaPickrellComparator.Core.proposition44, HuaPickrellComparator.Core.theorem51, HuaPickrellComparator.Core.corollary53, HuaPickrellComparator.Core.feller_lift, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Core.Challenge
+Building PaperComparator.Core.Solution
+Build completed successfully (4887 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Core.lemma41, HuaPickrellComparator.Core.lemma42, HuaPickrellComparator.Core.lemma43, HuaPickrellComparator.Core.proposition44, HuaPickrellComparator.Core.theorem51, HuaPickrellComparator.Core.corollary53, HuaPickrellComparator.Core.feller_lift, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Core.Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 79570 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 79573 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 79573 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

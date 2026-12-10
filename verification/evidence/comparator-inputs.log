@@ -1,0 +1,10 @@
+<historical-source>
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit <historical-source>, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+2026-12-06T14:01:06Z
+phase=compare kernels=all suites=core appendix boundary multilevel matrix
+f516802aef6bfd391bc9fafbedfefe62dd8ed5acdcda6a3c4aad600af047174f  comparators/config/appendix.json
+1a383d5b526b9ff20aae1d74ec90b4029531d575e4c579673ae9cc51a5a4b170  comparators/config/boundary.json
+0ea26c580edc703b9983a47206c1ee2a185df7ca473767236ad3338ea33ea859  comparators/config/core.json
+2dfab11cd28a908b01934f5224aa9a30919fc4e822099651b6783dcd7ba38cc0  comparators/config/matrix.json
+19f7f1355a36a9f5105ed402ea8ef51ccbe702808c259862e9e6a5ec55bda70f  comparators/config/multilevel.json

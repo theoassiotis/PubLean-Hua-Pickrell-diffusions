@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PaperComparator.Matrix.Challenge",
+  "solution_module": "PaperComparator.Matrix.Solution",
+  "theorem_names": [
+    "HuaPickrellComparator.Matrix.lemma71_exists",
+    "HuaPickrellComparator.Matrix.lemma71_unique",
+    "HuaPickrellComparator.Matrix.proposition72",
+    "HuaPickrellComparator.Matrix.proposition73",
+    "HuaPickrellComparator.Matrix.proposition72_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

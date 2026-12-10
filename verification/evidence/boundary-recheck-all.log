@@ -1,0 +1,42 @@
+Command: timeout 24m lake comparator --config comparators/config/boundary.json --paranoid
+Started: 2026-12-06T14:55:48Z
+Ended: 2026-12-06T15:09:36Z
+Exit: 0
+
+Resolving dependencies
+Building PaperComparator.Boundary.Challenge
+warning: comparators/PaperComparator/Boundary/Challenge.lean:18:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:22:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:32:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:48:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:52:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:57:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:63:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:70:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:77:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:81:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:93:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:97:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:102:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:107:8: declaration uses `sorry`
+Build completed successfully (5071 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Boundary.corollary52, HuaPickrellComparator.Boundary.canonical_corollary53, HuaPickrellComparator.Boundary.proposition54, HuaPickrellComparator.Boundary.dyson_finite_intertwining, HuaPickrellComparator.Boundary.dyson_boundary_lift, HuaPickrellComparator.Boundary.brownianRow_kernel_strict, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict, HuaPickrellComparator.Boundary.proposition55, HuaPickrellComparator.Boundary.brownianBoundary_no_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates, HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant, HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Boundary.Challenge
+Building PaperComparator.Boundary.Solution
+Build completed successfully (5257 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Boundary.corollary52, HuaPickrellComparator.Boundary.canonical_corollary53, HuaPickrellComparator.Boundary.proposition54, HuaPickrellComparator.Boundary.dyson_finite_intertwining, HuaPickrellComparator.Boundary.dyson_boundary_lift, HuaPickrellComparator.Boundary.brownianRow_kernel_strict, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict, HuaPickrellComparator.Boundary.proposition55, HuaPickrellComparator.Boundary.brownianBoundary_no_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates, HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant, HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Boundary.Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 81705 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 81708 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 81708 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

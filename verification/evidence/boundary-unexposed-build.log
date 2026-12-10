@@ -1,0 +1,17 @@
+<historical-source>
+Command: lake --no-cache build HuaPickrell HuaPickrell.ImportCheck PaperComparator.Core.Solution PaperComparator.Appendix.Solution PaperComparator.Boundary.Solution PaperComparator.Multilevel.Solution PaperComparator.Matrix.Solution
+Started: 2026-12-06T14:55:00Z
+Ended: 2026-12-06T14:55:11Z
+Exit: 1
+error: comparators/PaperComparator/Boundary/Solution.lean:91:100: Type mismatch
+Note: The following definitions were not unfolded because their definition is not exposed:
+  equilibriumBoundaryLaw ↦ 46
+error: comparators/PaperComparator/Boundary/Solution.lean:95:53: Type mismatch
+Note: The following definitions were not unfolded because their definition is not exposed:
+  equilibriumVariance ↦ 22
+error: comparators/PaperComparator/Boundary/Solution.lean:99:55: Type mismatch
+Note: The following definitions were not unfolded because their definition is not exposed:
+  equilibriumRowLaw ↦ 15
+error: comparators/PaperComparator/Boundary/Solution.lean:104:72: Type mismatch
+Note: The following definitions were not unfolded because their definition is not exposed:
+  equilibriumRowLaw ↦ 13

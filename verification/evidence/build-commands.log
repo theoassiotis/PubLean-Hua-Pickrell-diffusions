@@ -1,0 +1,10 @@
+Recorded build and axiom commands
+Command: lake --no-cache build HuaPickrell HuaPickrell.ImportCheck PaperComparator.Core.Solution PaperComparator.Appendix.Solution PaperComparator.Boundary.Solution PaperComparator.Multilevel.Solution PaperComparator.Matrix.Solution
+Started: 2026-12-06T14:55:26Z
+Ended: 2026-12-06T14:55:33Z
+Exit: 0
+Build completed successfully (6809 jobs).
+Command: lake env lean --trust=0 -DautoImplicit=false <evidence directory>/build-final/AxiomProbe.lean
+Started: 2026-12-06T14:55:33Z
+Ended: 2026-12-06T14:55:37Z
+Exit: 0

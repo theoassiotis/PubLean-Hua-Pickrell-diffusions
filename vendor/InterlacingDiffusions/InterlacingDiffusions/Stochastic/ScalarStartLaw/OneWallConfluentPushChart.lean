@@ -1,0 +1,177 @@
+module
+
+public import InterlacingDiffusions.Analysis.LocalDeterminantPushChart
+public import InterlacingDiffusions.Stochastic.DeterminantChartPushOccupation
+public import InterlacingDiffusions.Stochastic.ReflectedScalarUnitEquation
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.OneWallConfluentLowerMarginal
+
+/-! A common compact chart for the actual one-wall determinant entrance,
+with finite occupation bounds for the middle regulator cost. -/
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option Elab.async false
+
+open Set Filter Function MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal ProbabilityTheory Topology
+open InterlacingDiffusions.Analysis LaguerreGeneral.Internal
+
+namespace InterlacingDiffusions.Stochastic.OneWallRegularTwoLevelStage
+
+open ScalarStartLaw OneWallLifetimeKernelFamily ContinuousPathHorizon PositiveTimePathLaw
+open Reflection (initialContactTime initialContactTime_pos initialContactTime_antitone initialContactTime_tendsto)
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+  {B : ℝ≥0 → Ω → ℝ} {hB : IsBrownianReal B P} {ℱ : Filtration ℝ≥0 mΩ}
+  {hBa : StronglyAdapted ℱ B}
+  {hind : ∀ s t, s ≤ t →
+    Indep (MeasurableSpace.comap (fun ω => B t ω-B s ω) inferInstance) (ℱ s) P}
+  {a b : ℝ → ℝ} {I : Set ℝ} {c wall : ℝ} {E : ScalarInteriorExhaustion I c}
+  {isLower : Bool} {W : ScalarOneWallExhaustion I isLower wall}
+  (F : OneWallLifetimeKernelFamily a b W hB ℱ hBa hind)
+  (G : LifetimeScalarKernelFamily a (fun z => deriv a z-b z) E hB ℱ hBa hind)
+  (R : ScalarDiffusionRegularOn a b I) (D : ScalarRegularEndpointLimits a b I wall)
+  (hNull : ∀ N : Set Ω, P N = 0 → MeasurableSet[ℱ 0] N)
+  (hc : c ∈ I) {k : ℝ} (hk : 0 < k)
+  (L : ℝ≥0) (hb : LipschitzOnWith L b I) {ρ : ℝ → ℝ} (hρ : YWModulusData ρ)
+  (hNoise : ∀ x ∈ I, ∀ y ∈ I, x ≠ y → (Real.sqrt (a x)-Real.sqrt (a y))^2 ≤ ρ |x-y|)
+  (q₀ u v : I) (huv : u.val < v.val)
+  (hSigma : if isLower then scalarFellerUpperSigma a b I c k q₀.val = ⊤
+    else scalarFellerLowerSigma a b I c k q₀.val = ⊤)
+  {n : ℕ}
+
+local notation "Xi" => interiorStrictChamber I (n+2)
+local notation "Y" => interiorStrictChamber I (n+1)
+local notation "Pair" => (Fin (n+2) → ℝ) × (Fin (n+1) → ℝ)
+local notation "weak" => {z : Pair | unequalInterlaces z.1 z.2}
+local notation "Live" => interlacingLiveSet weak (insert wall I) I
+local notation "η" => fellerDoobEigenvalue
+local notation "Kdual" => actualFellerKMKernel (n := n+1) G R.dual hNull hc
+  (one_div_pos.mpr (mul_pos (R.positive c hc) hk))
+local notation "J" => F.actualOneWallUnequalYDoobKernel (n := n) G R D hNull hc hk
+  L hb hρ hNoise q₀ u v huv hSigma
+local instance : LocallyCompactSpace PositiveTime := isOpen_Ioi.locallyCompactSpace
+local notation "V" => ReflectedPathValues (Fin (n+2)) (Fin (n+1))
+local notation "NPath" => C(PositiveTime,V)
+
+local notation "phi" => scalarLampertiPrimitive a c
+local notation "d" => (fun z => deriv a z-b z)
+
+/-- Local determinant regularity and the actual lower entrance control
+the time integral of the middle-particle cost on a common chart. -/
+theorem exists_oneWallConfluent_lowerDeterminantPushChart_of_generator
+    (hn : 2 ≤ n+1)
+    {Ld : ℝ≥0} (hd : LipschitzOnWith Ld (fun z => deriv a z-b z) I)
+    {x₀ : ℝ} (hx₀ : x₀ ∈ I)
+    (g : Fin (n+1) → ℝ → ℝ) (rate : ℝ)
+    (hg : ∀ j, ContDiffAt ℝ ((n+1)-1 : ℕ) (g j) x₀)
+    (hgC2 : ∀ j, ContDiffAt ℝ 2 (g j) x₀)
+    (hW : derivativeDeterminant g x₀ ≠ 0)
+    (hJet : ∀ t > 0, ∀ y ∈ I, ContDiffAt ℝ ((n+1)-1 : ℕ) (fun z =>
+      actualLifetimeRegularDensity G R.dual hNull hc
+        (one_div_pos.mpr (mul_pos (R.positive c hc) hk)) t z y) x₀)
+    (h : Y → ℝ≥0∞) (hh : Measurable h)
+    (hPos : ∀ y, 0 < h y ∧ h y < ∞)
+    (hDet : ∀ y : Y, ENNReal.ofReal (evaluationDeterminant g y.val) = h y)
+    (hEigen : ∀ t y, ∫⁻ z, h z ∂Kdual t y = η rate t * h y)
+    (z₀ : Live) (β : ℝ≥0 → Measure Live) (hβ : ∀ t > 0, IsProbabilityMeasure (β t))
+    (Q : Measure C(ℝ≥0,Pair)) [IsProbabilityMeasure Q]
+    (hInit : ∀ᵐ p ∂Q, p 0 = ((fun _ => x₀),(fun _ => x₀)))
+    (hPhysical : ∀ᵐ p ∂Q.map puncture, ∀ t : PositiveTime, p t ∈ Live)
+    (M : MarkovTransitionFamily Live)
+    (hMK : ∀ s t, M.kernel s t = J (t-s) (η rate (t-s)) h)
+    (hLaw : HasEntranceFiniteDimensionalLaws (Q.map puncture)
+      (observe (observationIn z₀ id) z₀) β M)
+    (hPointwise : ∀ (H : (Fin (n+1) → ℝ) → ℝ), ContDiff ℝ 2 H →
+      ∀ (O : Set (Fin (n+1) → ℝ)), IsOpen O →
+      (∀ y : Y, y.val ∈ O → (h y).toReal = H y.val) →
+      ∀ {l u : ℝ}, l ≤ u → Icc l u ⊆ I →
+      (∀ z : Fin (n+1) → ℝ, (∀ i, z i ∈ Icc l u) → z ∈ O) →
+      ∀ y : Y, (∀ i, y.val i ∈ Ioo l u) →
+      (∑ i, (a (y.val i)*vectorSecondPartial H i i y.val +
+        d (y.val i)*vectorPartial H i y.val)) = rate*H y.val)
+    (N : Measure NPath) [IsProbabilityMeasure N]
+    (hProject : N.map positiveTimeReflectedPositions = Q.map puncture)
+    (attach : NPath → C(ℝ≥0,Pair))
+    (hAttach : ∀ᵐ p ∂N, ∀ t : PositiveTime, attach p t.val = (p t).1)
+    (T : ℝ≥0) (hT : 0 < T) (hT₁ : T < 1) :
+    ∃ (L l u U : ℝ) (H : (Fin (n+1) → ℝ) → ℝ) (Dx Dy Kg m : ℝ≥0),
+      L < l ∧ l < x₀ ∧ x₀ < u ∧ u < U ∧ Icc L U ⊆ I ∧ ContDiff ℝ 2 H ∧
+      (∀ y : Y, (∀ i, y.val i ∈ Ioo L U) → (h y).toReal = H y.val) ∧
+      (∀ y : Y, (∀ i, y.val i ∈ Icc l u) →
+        (∑ i, (a (y.val i)*vectorSecondPartial H i i y.val + d (y.val i)*vectorPartial H i y.val)) =
+          rate*H y.val) ∧
+      (∀ z ∈ Icc l u, |scalarDiffusionGenerator a b phi z| ≤ (Dx : ℝ)) ∧
+      (∀ z ∈ Icc l u, |scalarDiffusionGenerator a d phi z| ≤ (Dy : ℝ)) ∧
+      (∀ x ∈ Icc l u, ∀ y ∈ Icc l u, x < y → (phi y-phi x)⁻¹ ≤ (Kg : ℝ)*(y-x)⁻¹) ∧
+      0 < m ∧ (∀ z ∈ Icc l u, (m : ℝ) ≤ scalarLampertiSlope a z) ∧
+      let B := volume.restrict (Ioc (0 : ℝ) (T : ℝ))
+      ∃ G : ℝ × NPath → ℝ≥0∞, AEMeasurable G (B.prod N) ∧ (∫⁻ q, G q ∂B.prod N) < ∞ ∧
+        ∀ᵐ q ∂B.prod N, q.1.toNNReal < continuousChartExit (jointIntervalChartSensor l u) T (attach q.2) →
+          ENNReal.ofReal ((↑(m⁻¹) : ℝ)*physicalChartPushCost a l u H (Dx+2*Dy) Kg
+            (q.2 (positiveTimeOfReal q.1)).1.2) ≤ G q := by
+  obtain ⟨lLog,uLog,hxLog,_,hLog⟩ := oneWallUnequal_lower_logDerivative_timeIntegral_integrable
+    F G R D hNull hc hk L hb hρ hNoise q₀ u v huv hSigma hn hd hx₀ g rate hg hW hJet h hh hPos
+    hDet hEigen z₀ β hβ Q hInit hPhysical M hMK hLaw
+  obtain ⟨lGap,uGap,hxGap,_,_,_,_,hGap⟩ := oneWallUnequal_lower_inverseGap_timeIntegral_bound
+    F G R D hNull hc hk L hb hρ hNoise q₀ u v huv hSigma hd hx₀ g rate hg hW hJet h hh hPos
+    hDet hEigen z₀ β hβ Q hInit hPhysical M hMK hLaw
+  let commonChart := I ∩ (Ioo lLog uLog ∩ Ioo lGap uGap)
+  have hV : IsOpen commonChart := R.isOpen.inter (isOpen_Ioo.inter isOpen_Ioo)
+  obtain ⟨L,l,u,U,hLl,hlx,hxu,huU,hOuter,H,hH,hJets⟩ :=
+    exists_evaluationDeterminant_C2_nestedChart g hgC2 hV ⟨hx₀,hxLog,hxGap⟩
+  have hlu := hlx.le.trans hxu.le
+  have hBig : Icc L U ⊆ I := hOuter.trans inter_subset_left
+  have hClosed : Icc l u ⊆ I := (Icc_subset_Icc hLl.le huU.le).trans hBig
+  let O : Set (Fin (n+1) → ℝ) := ⋂ i, (fun y => y i) ⁻¹' Ioo L U
+  have hO : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_Ioo.preimage (continuous_apply i)
+  have hRep (y : Y) (hy : ∀ i, y.val i ∈ Ioo L U) : (h y).toReal = H y.val := by
+    have hp : 0 < evaluationDeterminant g y.val := ENNReal.ofReal_pos.mp ((hDet y).symm ▸ (hPos y).1)
+    rw [← hDet y,ENNReal.toReal_ofReal hp.le,
+      (hJets y.val (fun i => Ioo_subset_Icc_self (hy i))).self_of_nhds]
+  let l' := (L+l)/2
+  let u' := (u+U)/2
+  have hLl' : L < l' := by dsimp [l']; linarith
+  have hl'l : l' < l := by dsimp [l']; linarith
+  have huu' : u < u' := by dsimp [u']; linarith
+  have hu'U : u' < U := by dsimp [u']; linarith
+  have hl'u' := hl'l.le.trans (hlu.trans huu'.le)
+  have hGen (y : Y) (hy : ∀ i, y.val i ∈ Icc l u) :
+      (∑ i, (a (y.val i)*vectorSecondPartial H i i y.val + d (y.val i)*vectorPartial H i y.val)) =
+        rate*H y.val := by
+    apply hPointwise H hH O hO
+      (fun y h => hRep y (fun i => mem_iInter.mp h i)) hl'u'
+      ((Icc_subset_Icc hLl'.le hu'U.le).trans hBig) ?_ y
+      (fun i => ⟨hl'l.trans_le (hy i).1,(hy i).2.trans_lt huu'⟩)
+    intro values hw
+    apply mem_iInter.mpr
+    intro i
+    exact ⟨hLl'.trans_le (hw i).1,(hw i).2.trans_lt hu'U⟩
+  obtain ⟨Dx,hDx⟩ := R.exists_lamperti_generator_bound hc hClosed
+  obtain ⟨Dy,hDy⟩ := R.dual.exists_lamperti_generator_bound hc hClosed
+  obtain ⟨K,hKpos,hK⟩ := exists_lampertiInverseGap_le_mul_physicalInverseGap R hc hlu hClosed
+  obtain ⟨m,hmpos,hm⟩ := R.exists_lampertiSlope_lower_bound hlu hClosed
+  let Kg : ℝ≥0 := ⟨K,hKpos.le⟩
+  let m' : ℝ≥0 := ⟨m,hmpos.le⟩
+  refine ⟨L,l,u,U,H,Dx,Dy,Kg,m',hLl,hlx,hxu,huU,hBig,hH,hRep,hGen,hDx,hDy,hK,hmpos,hm,?_⟩
+  have hSmall : Ioo l u ⊆ commonChart := Ioo_subset_Icc_self.trans
+    ((Icc_subset_Icc hLl.le huU.le).trans hOuter)
+  have hS : ∀ᵐ p ∂N, ∀ t : PositiveTime, StrictMono (p t).1.2 := by
+    rw [← hProject] at hPhysical
+    have h := ae_of_ae_map measurable_positiveTimeReflectedPositions.aemeasurable hPhysical
+    exact h.mono fun _ h t => (h t).2.1
+  have htr : 0 < (T : ℝ) := by exact_mod_cast hT
+  have ht₁ : (T : ℝ) < 1 := by exact_mod_cast hT₁
+  exact exists_physicalChartPushCost_occupationMajorant (ι := Fin (n+2)) (n := n) a g H hH
+    (fun z hz => (hSmall hz).2.1) (fun z hz => (hSmall hz).2.2)
+    (fun y hy => hJets y (fun i => Icc_subset_Icc hLl.le huU.le (hy i)))
+    (Dx+2*Dy) Kg m'⁻¹ T (Q.map puncture) N hProject attach hAttach hS
+    (fun i => (hLog T htr ht₁ i).1.congr (ae_of_all _ fun q => by rfl))
+    (fun i => (hGap T htr ht₁ i.castSucc i.succ i.castSucc_lt_succ).1.congr
+      (ae_of_all _ fun q => by rfl))
+
+end InterlacingDiffusions.Stochastic.OneWallRegularTwoLevelStage

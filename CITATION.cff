@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Hua–Pickrell diffusions: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theo
+preferred-citation:
+  type: article
+  title: "Hua-Pickrell diffusions and Feller processes on the boundary of the graph of spectra"
+  authors:
+    - family-names: Assiotis
+      given-names: Theo
+  year: 2019
+  url: "https://arxiv.org/abs/1703.01813v3"

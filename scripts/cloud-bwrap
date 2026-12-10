@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Supply a private mount parent for /run/user on the managed Linux host."""
+import os
+import sys
+
+args = sys.argv[1:]
+if args[:3] != ["--ro-bind", "/", "/"] or "--clearenv" not in args:
+    raise SystemExit("Expected the pinned Lake sandbox arguments")
+
+# Preserve Lake's root bind, namespace, writable-path and network rules.
+# The private /run also hides host control sockets during dependency resolution.
+args[3:3] = ["--tmpfs", "/run"]
+i = args.index("--clearenv") + 1
+args[i:i] = ["--setenv", "LEAN_NUM_THREADS", "2"]
+os.execv("/usr/bin/bwrap", ["/usr/bin/bwrap", *args])

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PaperComparator.Appendix.Challenge",
+  "solution_module": "PaperComparator.Appendix.Solution",
+  "theorem_names": [
+    "HuaPickrellComparator.Appendix.lemma81",
+    "HuaPickrellComparator.Appendix.equation13_strict"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

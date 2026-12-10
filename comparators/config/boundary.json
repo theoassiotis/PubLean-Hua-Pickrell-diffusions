@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PaperComparator.Boundary.Challenge",
+  "solution_module": "PaperComparator.Boundary.Solution",
+  "theorem_names": [
+    "HuaPickrellComparator.Boundary.corollary52",
+    "HuaPickrellComparator.Boundary.canonical_corollary53",
+    "HuaPickrellComparator.Boundary.proposition54",
+    "HuaPickrellComparator.Boundary.dyson_finite_intertwining",
+    "HuaPickrellComparator.Boundary.dyson_boundary_lift",
+    "HuaPickrellComparator.Boundary.brownianRow_kernel_strict",
+    "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict",
+    "HuaPickrellComparator.Boundary.proposition55",
+    "HuaPickrellComparator.Boundary.brownianBoundary_no_invariant",
+    "HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates",
+    "HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant",
+    "HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow",
+    "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant",
+    "HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,150 @@
+Command: timeout 24m lake comparator --config comparators/config/boundary.json --paranoid
+Started: 2026-12-06T14:23:25Z
+Ended: 2026-12-06T14:25:50Z
+Exit: 1
+
+Resolving dependencies
+Building PaperComparator.Boundary.Challenge
+⚠ [4596/4643] Replayed HuaPickrell.DysonReuse.SpectralMeasOrdered
+warning: HuaPickrell/DysonReuse/SpectralMeasOrdered.lean:66:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [4602/4643] Replayed HuaPickrell.DysonReuse.ExponentialBox
+info: HuaPickrell/DysonReuse/ExponentialBox.lean:107:8: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5070/5070] Built PaperComparator.Boundary.Challenge (5.8s)
+warning: comparators/PaperComparator/Boundary/Challenge.lean:28:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:32:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:42:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:58:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:62:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:67:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:73:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:80:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:87:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:91:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:103:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:107:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:112:8: declaration uses `sorry`
+warning: comparators/PaperComparator/Boundary/Challenge.lean:117:8: declaration uses `sorry`
+Build completed successfully (5070 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Boundary.corollary52, HuaPickrellComparator.Boundary.canonical_corollary53, HuaPickrellComparator.Boundary.proposition54, HuaPickrellComparator.Boundary.dyson_finite_intertwining, HuaPickrellComparator.Boundary.dyson_boundary_lift, HuaPickrellComparator.Boundary.brownianRow_kernel_strict, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict, HuaPickrellComparator.Boundary.proposition55, HuaPickrellComparator.Boundary.brownianBoundary_no_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates, HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant, HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Boundary.Challenge
+Building PaperComparator.Boundary.Solution
+⚠ [4596/4633] Replayed HuaPickrell.DysonReuse.SpectralMeasOrdered
+warning: HuaPickrell/DysonReuse/SpectralMeasOrdered.lean:66:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [4602/4633] Replayed HuaPickrell.DysonReuse.ExponentialBox
+info: HuaPickrell/DysonReuse/ExponentialBox.lean:107:8: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5096/5229] Replayed InterlacingDiffusions.Stochastic.ScalarItoFiniteVariation
+warning: InterlacingDiffusions/Stochastic/ScalarItoFiniteVariation.lean:103:5: Variable name `hkL0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkL0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: InterlacingDiffusions/Stochastic/ScalarItoFiniteVariation.lean:104:5: Variable name `hkU0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkU0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: InterlacingDiffusions/Stochastic/ScalarItoFiniteVariation.lean:105:5: Variable name `hRa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hRa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5103/5229] Replayed InterlacingDiffusions.Stochastic.StoppedCanonicalLocalIto
+warning: InterlacingDiffusions/Stochastic/StoppedCanonicalLocalIto.lean:32:23: Variable name `hKa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: InterlacingDiffusions/Stochastic/StoppedCanonicalLocalIto.lean:33:5: Variable name `hKc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: InterlacingDiffusions/Stochastic/StoppedCanonicalLocalIto.lean:95:23: Variable name `hKa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: InterlacingDiffusions/Stochastic/StoppedCanonicalLocalIto.lean:96:5: Variable name `hKc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5108/5229] Replayed InterlacingDiffusions.Stochastic.YamadaWatanabeLocalization
+warning: InterlacingDiffusions/Stochastic/YamadaWatanabeLocalization.lean:32:0: automatically included section variable(s) unused in theorem `InterlacingDiffusions.Stochastic.closed_exit_stopped_scalar_aestronglyMeasurable`:
+  [IsProbabilityMeasure P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5109/5229] Replayed InterlacingDiffusions.Analysis.YWModulus
+warning: InterlacingDiffusions/Analysis/YWModulus.lean:121:4: Try this: intro u hu
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+warning: InterlacingDiffusions/Analysis/YWModulus.lean:179:62: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5110/5229] Replayed InterlacingDiffusions.Analysis.YWModulusEnvelope
+warning: InterlacingDiffusions/Analysis/YWModulusEnvelope.lean:155:0: automatically included section variable(s) unused in theorem `InterlacingDiffusions.Analysis.YWModulusData.clippedEnvelope_eq`:
+  hρ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hρ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5111/5229] Replayed InterlacingDiffusions.Analysis.YWModulusCutoff
+warning: InterlacingDiffusions/Analysis/YWModulusCutoff.lean:88:0: automatically included section variable(s) unused in theorem `InterlacingDiffusions.Analysis.YWModulusData.rawCurvature_zero_left`:
+  hρ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hρ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: InterlacingDiffusions/Analysis/YWModulusCutoff.lean:92:0: automatically included section variable(s) unused in theorem `InterlacingDiffusions.Analysis.YWModulusData.rawCurvature_zero_right`:
+  hρ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hρ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5115/5229] Replayed InterlacingDiffusions.Stochastic.YamadaWatanabePrefix
+warning: InterlacingDiffusions/Stochastic/YamadaWatanabePrefix.lean:363:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [5117/5229] Replayed InterlacingDiffusions.Stochastic.YamadaWatanabePrefixExtension
+warning: InterlacingDiffusions/Stochastic/YamadaWatanabePrefixExtension.lean:154:4: Unused tactic linter: `change S.auxiliaryPath T ω - S.auxiliaryPath 0 ω - _ - _ = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (5256 jobs).
+error: Const does not match between challenge and target 'HuaPickrellComparator.Boundary.equilibriumVariance'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HuaPickrellComparator.Boundary.corollary52, HuaPickrellComparator.Boundary.canonical_corollary53, HuaPickrellComparator.Boundary.proposition54, HuaPickrellComparator.Boundary.dyson_finite_intertwining, HuaPickrellComparator.Boundary.dyson_boundary_lift, HuaPickrellComparator.Boundary.brownianRow_kernel_strict, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_kernel_strict, HuaPickrellComparator.Boundary.proposition55, HuaPickrellComparator.Boundary.brownianBoundary_no_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeck_boundary_coordinates, HuaPickrellComparator.Boundary.ornsteinUhlenbeckBoundary_unique_invariant, HuaPickrellComparator.Boundary.tendsto_ornsteinUhlenbeck_flow, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_unique_invariant, HuaPickrellComparator.Boundary.ornsteinUhlenbeckRow_equilibrium_entryLaw, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Boundary.Solution

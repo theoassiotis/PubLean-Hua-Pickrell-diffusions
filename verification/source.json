@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "paper": {
+    "title": "Hua-Pickrell diffusions and Feller processes on the boundary of the graph of spectra",
+    "arxiv": "1703.01813v3",
+    "date": "2019-02-14",
+    "url": "https://arxiv.org/abs/1703.01813v3"
+  },
+  "mathematical_source_sha256": "8e4b5a35655caf3478f509a62163bfb281895b83a512996b03a586686343adae",
+  "lean": "leanprover/lean4:v4.35.0",
+  "external_packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "local_packages": [
+    {
+      "name": "«lean-orbital-beta»",
+      "path": "vendor/OrbitalBeta",
+      "mathematical_source_sha256": "2029405b2de230d87a1948bee29b5ddefe537abf3e66d0a68c2948b30c5fab9b"
+    },
+    {
+      "name": "leanInterlacingDiffusions",
+      "path": "vendor/InterlacingDiffusions",
+      "mathematical_source_sha256": "97d5c40e9b1ad03a3d4216aabadddfac40acb886d5af3cc72214c7ccde3157e8"
+    },
+    {
+      "name": "laguerrePilot",
+      "path": "vendor/Laguerre",
+      "mathematical_source_sha256": "e5fe54cf3f62d5ba87639284f53d54ca10fd38d3ba9d3d1eb38aa95d5bd25ea9"
+    },
+    {
+      "name": "matrixBougerol",
+      "path": "vendor/MatrixBougerol",
+      "mathematical_source_sha256": "619150fe412907dce81943f8245bf3df6367f288121e6741e4a6f68ecf1856b2"
+    },
+    {
+      "name": "cauchyMoments",
+      "path": "vendor/CauchyMoments",
+      "mathematical_source_sha256": "84da58007816b47a0c076c01cabc9d0d97b0377b2cf6b289ecc38e947cbeed18"
+    }
+  ],
+  "source_identifier_method": "SHA-256 of sorted path, two spaces, executable-token SHA-256 rows, with final newline"
+}
